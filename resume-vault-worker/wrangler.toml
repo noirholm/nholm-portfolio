@@ -1,0 +1,21 @@
+name = "noirholm-resume-vault"
+main = "src/worker.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Your Telegram Chat ID (numeric)
+TELEGRAM_CHAT_ID = "REPLACE_WITH_TELEGRAM_CHAT_ID"
+# Restrict CORS to your live portfolio origin (e.g. "https://noirholm.github.io")
+ALLOWED_ORIGIN = "*"
+# KV key where your private resume PDF is stored
+RESUME_KV_KEY = "file:resume.pdf"
+# Filename shown to the recipient when downloading
+RESUME_DOWNLOAD_NAME = "Resume.pdf"
+# Optional: sender address verified in Resend (e.g. "Noirholm <vault@yourdomain.com>")
+# Leave blank to receive the single-use link directly in Telegram instead.
+FROM_EMAIL = ""
+
+[[kv_namespaces]]
+binding = "VAULT_KV"
+# Paste the ID returned by: npx wrangler kv namespace create VAULT_KV
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
