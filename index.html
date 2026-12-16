@@ -71,6 +71,13 @@
        1. PURE SIGNATURE EXPANSION PRELOADER (nholm. -> noirholm.)
        ======================================================= */
     #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       background: transparent;
       transition: visibility 0s linear 2.5s;
     }
@@ -181,6 +188,7 @@
       width: 100%;
       height: 100%;
       overflow: visible;
+      opacity: 0;
     }
 
     /* =======================================================
@@ -1080,6 +1088,7 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 fill="none"
+                opacity="0"
               />
               <!-- Suppress original baked-in short underline so one unified swoosh draws after full noirholm reveal -->
               <path
@@ -1128,6 +1137,7 @@
             stroke-width="6.8"
             stroke-linecap="round"
             fill="none"
+            opacity="0"
           />
 
           <!-- Right piece: 'holm.' + underline swash + crimson period -->
@@ -1148,13 +1158,11 @@
           <circle id="sig-trail-1" cx="98" cy="206" r="3.8" fill="#c8060a" opacity="0" />
 
           <!-- Tiny luminous crimson drawing dot -->
-          <circle id="sig-red-dot" cx="98" cy="206" r="5.8" fill="#c8060a" filter="url(#red-dot-glow)" />
-          <circle id="sig-red-core" cx="98" cy="206" r="2.2" fill="#ffb0b2" />
+          <circle id="sig-red-dot" cx="98" cy="206" r="5.8" fill="#c8060a" filter="url(#red-dot-glow)" opacity="0" />
+          <circle id="sig-red-core" cx="98" cy="206" r="2.2" fill="#ffb0b2" opacity="0" />
         </svg>
       </div>
     </div>
-  </div>
-  </div>
   </div>
 
   <!-- =========================================================
@@ -1825,7 +1833,7 @@
             try {
               ctx = new AudioCtx();
               master = ctx.createGain();
-              master.gain.value = 0.85;
+              master.gain.value = 0.26;
               master.connect(ctx.destination);
 
               // Generate 3s velvety pink-tinted noise buffer for organic nib/paper foley
@@ -1864,13 +1872,13 @@
 
           penBand = c.createBiquadFilter();
           penBand.type = 'bandpass';
-          penBand.frequency.value = 2100;
-          penBand.Q.value = 2.4;
+          penBand.frequency.value = 780;
+          penBand.Q.value = 1.05;
 
           penHigh = c.createBiquadFilter();
           penHigh.type = 'highshelf';
-          penHigh.frequency.value = 3800;
-          penHigh.gain.value = 4.5;
+          penHigh.frequency.value = 1900;
+          penHigh.gain.value = -7.0;
 
           penGain = c.createGain();
           penGain.gain.value = 0.0001;
@@ -1894,9 +1902,9 @@
             penGain.gain.setTargetAtTime(0.0001, now, 0.035);
             return;
           }
-          const norm = clamp(speedPx / 18, 0.08, 1.35);
-          const targetGain = clamp(0.035 + norm * 0.105, 0.02, 0.165);
-          const targetFreq = clamp((1550 + norm * 1650) * toneBoost, 1100, 4400);
+          const norm = clamp(speedPx / 20, 0.06, 1.1);
+          const targetGain = clamp(0.014 + norm * 0.032, 0.01, 0.048);
+          const targetFreq = clamp((580 + norm * 460) * toneBoost, 480, 1250);
           penGain.gain.setTargetAtTime(targetGain, now, 0.025);
           penBand.frequency.setTargetAtTime(targetFreq, now, 0.03);
         }
@@ -1911,15 +1919,15 @@
           src.buffer = noiseBuf;
           const flt = c.createBiquadFilter();
           flt.type = 'bandpass';
-          flt.Q.value = 1.6;
-          flt.frequency.setValueAtTime(160, now);
-          flt.frequency.exponentialRampToValueAtTime(640, now + 0.34);
-          flt.frequency.exponentialRampToValueAtTime(210, now + 0.78);
+          flt.Q.value = 0.9;
+          flt.frequency.setValueAtTime(110, now);
+          flt.frequency.exponentialRampToValueAtTime(290, now + 0.36);
+          flt.frequency.exponentialRampToValueAtTime(135, now + 0.82);
 
           const g = c.createGain();
           g.gain.setValueAtTime(0.0001, now);
-          g.gain.linearRampToValueAtTime(0.14, now + 0.24);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.82);
+          g.gain.linearRampToValueAtTime(0.042, now + 0.28);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.86);
 
           src.connect(flt);
           flt.connect(g);
@@ -1936,11 +1944,11 @@
           const osc = c.createOscillator();
           const g = c.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(1280, now);
-          osc.frequency.exponentialRampToValueAtTime(640, now + 0.075);
+          osc.frequency.setValueAtTime(560, now);
+          osc.frequency.exponentialRampToValueAtTime(380, now + 0.085);
           g.gain.setValueAtTime(0.0001, now);
-          g.gain.linearRampToValueAtTime(0.045, now + 0.008);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+          g.gain.linearRampToValueAtTime(0.016, now + 0.016);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
           osc.connect(g);
           g.connect(master);
           osc.start(now);
@@ -1953,38 +1961,38 @@
           if (!c || c.state !== 'running') return;
           const now = c.currentTime;
 
-          // Deep restrained sub-thump
+          // Soft warm ambient settle (calm, non-aggressive low pad)
           const sub = c.createOscillator();
           const subG = c.createGain();
           sub.type = 'sine';
-          sub.frequency.setValueAtTime(92, now);
-          sub.frequency.exponentialRampToValueAtTime(44, now + 0.38);
+          sub.frequency.setValueAtTime(110, now);
+          sub.frequency.exponentialRampToValueAtTime(82.41, now + 0.85);
           subG.gain.setValueAtTime(0.0001, now);
-          subG.gain.linearRampToValueAtTime(0.20, now + 0.012);
-          subG.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+          subG.gain.linearRampToValueAtTime(0.042, now + 0.075);
+          subG.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
           sub.connect(subG);
           subG.connect(master);
           sub.start(now);
-          sub.stop(now + 0.6);
+          sub.stop(now + 1.1);
 
-          // Crystalline dark-noir harmonic bell overtone
-          [523.25, 1046.5].forEach((freq, idx) => {
+          // Muted warm harmonic fifth settle
+          [329.63, 493.88].forEach((freq, idx) => {
             const osc = c.createOscillator();
             const flt = c.createBiquadFilter();
             const g = c.createGain();
             osc.type = 'sine';
             osc.frequency.setValueAtTime(freq, now);
             flt.type = 'lowpass';
-            flt.frequency.setValueAtTime(idx === 0 ? 1800 : 2400, now);
-            flt.frequency.exponentialRampToValueAtTime(420, now + 1.35);
+            flt.frequency.setValueAtTime(idx === 0 ? 680 : 820, now);
+            flt.frequency.exponentialRampToValueAtTime(260, now + 1.45);
             g.gain.setValueAtTime(0.0001, now);
-            g.gain.linearRampToValueAtTime(idx === 0 ? 0.075 : 0.028, now + 0.015);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+            g.gain.linearRampToValueAtTime(idx === 0 ? 0.024 : 0.011, now + 0.065);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
             osc.connect(flt);
             flt.connect(g);
             g.connect(master);
             osc.start(now);
-            osc.stop(now + 1.5);
+            osc.stop(now + 1.7);
           });
         }
 
@@ -2021,6 +2029,12 @@
           // Start 00:01-00:05 18fps auto-play + walking foley + neural reveal simultaneously as intro begins fading out
           window.__startHeroAutoSequence && window.__startHeroAutoSequence();
           window.__startCanonEventBgm && window.__startCanonEventBgm();
+          // Fail-safe so hero UI and scroll can never stay locked after intro finishes
+          setTimeout(() => {
+            document.body.classList.remove('intro-active');
+            document.documentElement.classList.remove('scroll-locked');
+            document.body.classList.remove('scroll-locked');
+          }, 5200);
         }
         preloaderEl.addEventListener('click', () => {
           introSfx.ensure();
@@ -2033,10 +2047,14 @@
 
         sigPathMain.style.strokeDasharray = `${lenMain}`;
         sigPathMain.style.strokeDashoffset = `${lenMain}`;
+        sigPathMain.setAttribute('opacity', '0');
         sigSingleUnder.style.strokeDasharray = `${lenUnder}`;
         sigSingleUnder.style.strokeDashoffset = `${lenUnder}`;
+        sigSingleUnder.setAttribute('opacity', '0');
         sigPathOir.style.strokeDasharray = `${lenOir}`;
         sigPathOir.style.strokeDashoffset = `${lenOir}`;
+        const introSigSvgEl = document.getElementById('intro-sig-svg');
+        if (introSigSvgEl) introSigSvgEl.style.opacity = '1';
 
         const endUnderPt = sigSingleUnder.getPointAtLength(lenUnder);
         const BASE_OFFSET_X = 90;
@@ -2100,6 +2118,7 @@
           // 1) Draw 'nholm' letters at unhurried pace
           if (e <= T_MAIN) {
             const p = easeInOutSine(clamp(e / T_MAIN, 0, 1));
+            sigPathMain.setAttribute('opacity', p > 0.004 ? '1' : '0');
             sigPathMain.style.strokeDashoffset = `${(lenMain * (1 - p)).toFixed(1)}`;
             const pt = sigPathMain.getPointAtLength(lenMain * p);
             const px = pt.x + BASE_OFFSET_X;
@@ -2107,11 +2126,12 @@
             const spd = Math.hypot(px - prevPen.x, py - prevPen.y);
             prevPen.x = px;
             prevPen.y = py;
-            setPenDot(px, py, 5.6, 2.1, 1, true);
+            setPenDot(px, py, 5.6, 2.1, smoothstep(0.0, 0.04, p), p > 0.02);
             introSfx.updatePen(spd, p > 0.01 && p < 0.99, 1.0);
             requestAnimationFrame(tick);
             return;
           }
+          sigPathMain.setAttribute('opacity', '1');
           sigPathMain.style.strokeDashoffset = '0';
 
           // 2) Brief poised beat on 'nholm'
@@ -2175,6 +2195,7 @@
           const tUnder = tExp + T_UNDER;
           if (e <= tUnder) {
             const p = easeInOutCubic(clamp((e - tExp) / T_UNDER, 0, 1));
+            sigSingleUnder.setAttribute('opacity', p > 0.004 ? '1' : '0');
             sigSingleUnder.style.strokeDashoffset = `${(lenUnder * (1 - p)).toFixed(1)}`;
             const pt = sigSingleUnder.getPointAtLength(lenUnder * p);
             const spd = Math.hypot(pt.x - prevPen.x, pt.y - prevPen.y);
@@ -2185,6 +2206,7 @@
             requestAnimationFrame(tick);
             return;
           }
+          sigSingleUnder.setAttribute('opacity', '1');
           sigSingleUnder.style.strokeDashoffset = '0';
           introSfx.updatePen(0, false);
 
@@ -2458,7 +2480,7 @@
       // -------------------------------------------------------
       // 4. FULL-BLEED HERO 90-FRAME SCROLL SEQUENCE + WEBGL CURSOR DISTORTION
       // -------------------------------------------------------
-      const HERO_FRAMES_DATA = __HERO_FRAMES_JSON__;
+      const HERO_FRAMES_DATA = ["assets/hero-frames/frame_001.webp", "assets/hero-frames/frame_002.webp", "assets/hero-frames/frame_003.webp", "assets/hero-frames/frame_004.webp", "assets/hero-frames/frame_005.webp", "assets/hero-frames/frame_006.webp", "assets/hero-frames/frame_007.webp", "assets/hero-frames/frame_008.webp", "assets/hero-frames/frame_009.webp", "assets/hero-frames/frame_010.webp", "assets/hero-frames/frame_011.webp", "assets/hero-frames/frame_012.webp", "assets/hero-frames/frame_013.webp", "assets/hero-frames/frame_014.webp", "assets/hero-frames/frame_015.webp", "assets/hero-frames/frame_016.webp", "assets/hero-frames/frame_017.webp", "assets/hero-frames/frame_018.webp", "assets/hero-frames/frame_019.webp", "assets/hero-frames/frame_020.webp", "assets/hero-frames/frame_021.webp", "assets/hero-frames/frame_022.webp", "assets/hero-frames/frame_023.webp", "assets/hero-frames/frame_024.webp", "assets/hero-frames/frame_025.webp", "assets/hero-frames/frame_026.webp", "assets/hero-frames/frame_027.webp", "assets/hero-frames/frame_028.webp", "assets/hero-frames/frame_029.webp", "assets/hero-frames/frame_030.webp", "assets/hero-frames/frame_031.webp", "assets/hero-frames/frame_032.webp", "assets/hero-frames/frame_033.webp", "assets/hero-frames/frame_034.webp", "assets/hero-frames/frame_035.webp", "assets/hero-frames/frame_036.webp", "assets/hero-frames/frame_037.webp", "assets/hero-frames/frame_038.webp", "assets/hero-frames/frame_039.webp", "assets/hero-frames/frame_040.webp", "assets/hero-frames/frame_041.webp", "assets/hero-frames/frame_042.webp", "assets/hero-frames/frame_043.webp", "assets/hero-frames/frame_044.webp", "assets/hero-frames/frame_045.webp", "assets/hero-frames/frame_046.webp", "assets/hero-frames/frame_047.webp", "assets/hero-frames/frame_048.webp", "assets/hero-frames/frame_049.webp", "assets/hero-frames/frame_050.webp", "assets/hero-frames/frame_051.webp", "assets/hero-frames/frame_052.webp", "assets/hero-frames/frame_053.webp", "assets/hero-frames/frame_054.webp", "assets/hero-frames/frame_055.webp", "assets/hero-frames/frame_056.webp", "assets/hero-frames/frame_057.webp", "assets/hero-frames/frame_058.webp", "assets/hero-frames/frame_059.webp", "assets/hero-frames/frame_060.webp", "assets/hero-frames/frame_061.webp", "assets/hero-frames/frame_062.webp", "assets/hero-frames/frame_063.webp", "assets/hero-frames/frame_064.webp", "assets/hero-frames/frame_065.webp", "assets/hero-frames/frame_066.webp", "assets/hero-frames/frame_067.webp", "assets/hero-frames/frame_068.webp", "assets/hero-frames/frame_069.webp", "assets/hero-frames/frame_070.webp", "assets/hero-frames/frame_071.webp", "assets/hero-frames/frame_072.webp", "assets/hero-frames/frame_073.webp", "assets/hero-frames/frame_074.webp", "assets/hero-frames/frame_075.webp", "assets/hero-frames/frame_076.webp", "assets/hero-frames/frame_077.webp", "assets/hero-frames/frame_078.webp", "assets/hero-frames/frame_079.webp", "assets/hero-frames/frame_080.webp", "assets/hero-frames/frame_081.webp", "assets/hero-frames/frame_082.webp", "assets/hero-frames/frame_083.webp", "assets/hero-frames/frame_084.webp", "assets/hero-frames/frame_085.webp", "assets/hero-frames/frame_086.webp", "assets/hero-frames/frame_087.webp", "assets/hero-frames/frame_088.webp", "assets/hero-frames/frame_089.webp", "assets/hero-frames/frame_090.webp", "assets/hero-frames/frame_091.webp", "assets/hero-frames/frame_092.webp", "assets/hero-frames/frame_093.webp", "assets/hero-frames/frame_094.webp", "assets/hero-frames/frame_095.webp", "assets/hero-frames/frame_096.webp", "assets/hero-frames/frame_097.webp", "assets/hero-frames/frame_098.webp", "assets/hero-frames/frame_099.webp", "assets/hero-frames/frame_100.webp", "assets/hero-frames/frame_101.webp", "assets/hero-frames/frame_102.webp", "assets/hero-frames/frame_103.webp", "assets/hero-frames/frame_104.webp", "assets/hero-frames/frame_105.webp", "assets/hero-frames/frame_106.webp", "assets/hero-frames/frame_107.webp", "assets/hero-frames/frame_108.webp", "assets/hero-frames/frame_109.webp", "assets/hero-frames/frame_110.webp", "assets/hero-frames/frame_111.webp", "assets/hero-frames/frame_112.webp", "assets/hero-frames/frame_113.webp", "assets/hero-frames/frame_114.webp", "assets/hero-frames/frame_115.webp", "assets/hero-frames/frame_116.webp", "assets/hero-frames/frame_117.webp", "assets/hero-frames/frame_118.webp", "assets/hero-frames/frame_119.webp", "assets/hero-frames/frame_120.webp", "assets/hero-frames/frame_121.webp", "assets/hero-frames/frame_122.webp", "assets/hero-frames/frame_123.webp", "assets/hero-frames/frame_124.webp", "assets/hero-frames/frame_125.webp", "assets/hero-frames/frame_126.webp", "assets/hero-frames/frame_127.webp", "assets/hero-frames/frame_128.webp", "assets/hero-frames/frame_129.webp", "assets/hero-frames/frame_130.webp", "assets/hero-frames/frame_131.webp", "assets/hero-frames/frame_132.webp", "assets/hero-frames/frame_133.webp", "assets/hero-frames/frame_134.webp", "assets/hero-frames/frame_135.webp", "assets/hero-frames/frame_136.webp", "assets/hero-frames/frame_137.webp", "assets/hero-frames/frame_138.webp", "assets/hero-frames/frame_139.webp", "assets/hero-frames/frame_140.webp", "assets/hero-frames/frame_141.webp", "assets/hero-frames/frame_142.webp", "assets/hero-frames/frame_143.webp", "assets/hero-frames/frame_144.webp", "assets/hero-frames/frame_145.webp", "assets/hero-frames/frame_146.webp", "assets/hero-frames/frame_147.webp", "assets/hero-frames/frame_148.webp", "assets/hero-frames/frame_149.webp", "assets/hero-frames/frame_150.webp", "assets/hero-frames/frame_151.webp", "assets/hero-frames/frame_152.webp", "assets/hero-frames/frame_153.webp", "assets/hero-frames/frame_154.webp", "assets/hero-frames/frame_155.webp", "assets/hero-frames/frame_156.webp", "assets/hero-frames/frame_157.webp", "assets/hero-frames/frame_158.webp", "assets/hero-frames/frame_159.webp", "assets/hero-frames/frame_160.webp", "assets/hero-frames/frame_161.webp", "assets/hero-frames/frame_162.webp", "assets/hero-frames/frame_163.webp", "assets/hero-frames/frame_164.webp", "assets/hero-frames/frame_165.webp", "assets/hero-frames/frame_166.webp", "assets/hero-frames/frame_167.webp", "assets/hero-frames/frame_168.webp", "assets/hero-frames/frame_169.webp", "assets/hero-frames/frame_170.webp", "assets/hero-frames/frame_171.webp", "assets/hero-frames/frame_172.webp", "assets/hero-frames/frame_173.webp", "assets/hero-frames/frame_174.webp", "assets/hero-frames/frame_175.webp", "assets/hero-frames/frame_176.webp", "assets/hero-frames/frame_177.webp", "assets/hero-frames/frame_178.webp", "assets/hero-frames/frame_179.webp", "assets/hero-frames/frame_180.webp", "assets/hero-frames/frame_181.webp", "assets/hero-frames/frame_182.webp", "assets/hero-frames/frame_183.webp", "assets/hero-frames/frame_184.webp", "assets/hero-frames/frame_185.webp", "assets/hero-frames/frame_186.webp", "assets/hero-frames/frame_187.webp", "assets/hero-frames/frame_188.webp", "assets/hero-frames/frame_189.webp", "assets/hero-frames/frame_190.webp", "assets/hero-frames/frame_191.webp", "assets/hero-frames/frame_192.webp"];
       const heroSeqCanvas = document.getElementById('hero-seq-canvas');
 
       const seqImages = new Array(HERO_FRAMES_DATA.length);
@@ -2541,14 +2563,14 @@
           heroSeqState.autoFrame = easedT * heroSeqState.handoverFrame;
           heroSeqState.currentFrame += (heroSeqState.autoFrame - heroSeqState.currentFrame) * 0.16;
 
-          // Fade in hero texts smoothly as Part 1 eases toward its resting pose
-          if (!heroSeqState.textRevealed && rawT >= 0.68) {
+          // Fade in hero texts smoothly as Part 1 builds in
+          if (!heroSeqState.textRevealed && rawT >= 0.42) {
             heroSeqState.textRevealed = true;
             document.body.classList.remove('intro-active');
           }
 
           // Seamless pixel-identical handover at frame 96 (00:05 @ 24fps) -> unlock scroll
-          if (rawT >= 1.0 && Math.abs(heroSeqState.handoverFrame - heroSeqState.currentFrame) < 0.18) {
+          if (rawT >= 1.0) {
             heroSeqState.phase = 'scroll';
             heroSeqState.currentFrame = heroSeqState.handoverFrame;
             heroSeqState.targetFrame = heroSeqState.handoverFrame;
@@ -2744,12 +2766,16 @@
               // Soft smoky studio mist & delicate analog micro-grain
               float grain = (fract(sin(dot(vUv * uResolution + vec2(uTime * 37.0, uTime * 19.0), vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.022;
               vec3 photo = clamp(hazyPhoto * 0.97 + vec3(0.014, 0.014, 0.016) + grain, 0.0, 1.0);
-              // Seamless feathered edge blend into #050505 studio void when zoomed out
-              float edgeX = smoothstep(0.0, 0.10, uv.x) * smoothstep(1.0, 0.90, uv.x);
-              float edgeY = smoothstep(0.0, 0.05, uv.y) * smoothstep(1.0, 0.95, uv.y);
+              // Seamless feathered edge blend into #050505 studio void when zoomed out (strict GLSL ES 1.00 edge0 < edge1)
+              float edgeX = smoothstep(0.0, 0.10, uv.x) * (1.0 - smoothstep(0.90, 1.0, uv.x));
+              float edgeY = smoothstep(0.0, 0.05, uv.y) * (1.0 - smoothstep(0.95, 1.0, uv.y));
               photo = mix(vec3(0.02, 0.02, 0.02), photo, edgeX * edgeY);
 
               // Neural / 3D-Skeleton Build-Up Reveal: Face -> Shoulders/Body -> Full Environment
+              if (uReveal <= 0.002) {
+                gl_FragColor = vec4(0.02, 0.02, 0.022, 1.0);
+                return;
+              }
               if (uReveal < 0.999) {
                 vec2 faceOrigin = vec2(0.50, 0.72);
                 vec2 rel = uv - faceOrigin;
@@ -2778,9 +2804,9 @@
                 // Synaptic node intersections
                 float nodes = smoothstep(0.96, 1.0, abs(sin(g.x * 3.14159)) * abs(sin(g.y * 3.14159)));
 
-                // Active wireframe zone between leading scan frontier and solid materialization wave
-                float inBuildZone = smoothstep(scanFront + 0.08, scanFront - 0.04, radialDist);
-                float solidMask = smoothstep(matFront + 0.18, matFront - 0.08, radialDist);
+                // Active wireframe zone between leading scan frontier and solid materialization wave (strict edge0 < edge1)
+                float inBuildZone = 1.0 - smoothstep(scanFront - 0.04, scanFront + 0.08, radialDist);
+                float solidMask = 1.0 - smoothstep(matFront - 0.08, matFront + 0.18, radialDist);
                 float wireMask = clamp(inBuildZone - solidMask * 0.88, 0.0, 1.0);
 
                 // Razor crimson active neural scan rim right at the construction edge
@@ -2879,7 +2905,7 @@
           uniforms.uScrollVel.value = heroSeqState.scrollVel;
           uniforms.uRippleTime.value = heroSeqState.rippleTime;
 
-          if (sectionVis.hero && !document.hidden) {
+          if ((sectionVis.hero || heroSeqState.phase !== 'scroll') && !document.hidden) {
             renderer.render(scene, camera);
           }
           requestAnimationFrame(loopGL);
@@ -4939,7 +4965,7 @@
       // Background Music Controller (canon-event)
       const bgmAudio = document.getElementById('bgm-audio');
       const bgmBtn = document.getElementById('bgm-toggle-btn');
-      const BGM_TARGET_VOL = 0.36;
+      const BGM_TARGET_VOL = 0.16;
       const AUDIO_PREF_KEY = 'nholm_audio_pref';
       let bgmUserMuted = false;
       try {
@@ -4976,7 +5002,7 @@
       }
 
       const heroWalkAudio = document.getElementById('hero-walk-audio');
-      const WALK_TARGET_VOL = 0.35;
+      const WALK_TARGET_VOL = 0.12;
       let walkStarted = false;
 
       function tryStartHeroWalkAudio(offsetSec = 0) {
