@@ -1048,7 +1048,7 @@
   <!-- =========================================================
        1. PURE SIGNATURE EXPANSION INTRO (nholm. -> noirholm.)
        ========================================================= -->
-  <div id="preloader" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6" title="Click to skip intro">
+  <div id="preloader" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6">
     <div class="intro-bg" aria-hidden="true"></div>
     <div class="intro-stage">
       <div id="intro-sig-wrap" class="intro-sig-wrap">
@@ -1415,18 +1415,20 @@
       </div>
     </div>
 
-    <div id="bgm-footer-slot" class="relative z-10 max-w-7xl mx-auto w-full flex justify-center items-center h-[28px] mb-5"></div>
+    <div id="bgm-footer-slot" class="relative z-10 w-full flex justify-center items-center h-[28px] mb-5"></div>
 
-    <div class="footer-crimson-divider relative z-10 max-w-7xl mx-auto w-full" aria-hidden="true"></div>
+    <div id="footer-divider" class="footer-crimson-divider relative z-10 w-full" aria-hidden="true"></div>
 
-    <footer id="page-footer" class="relative z-10 max-w-7xl mx-auto w-full pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono tracking-[0.2em] uppercase text-ashDim">
-      <button id="privacy-btn" type="button" class="hover:text-ash transition-colors">
-        PRIVACY POLICY
-      </button>
-      <div class="text-center text-ash/75">
+    <footer id="page-footer" class="relative z-10 w-full pt-7 grid grid-cols-1 sm:grid-cols-3 items-center gap-4 text-[10px] font-mono tracking-[0.2em] uppercase text-ashDim">
+      <div class="flex justify-center sm:justify-start">
+        <button id="privacy-btn" type="button" class="hover:text-ash transition-colors text-left">
+          PRIVACY POLICY
+        </button>
+      </div>
+      <div class="text-center text-ash/75 justify-self-center whitespace-nowrap">
         &copy; <span class="auto-year">2026</span> NHOLM · ALL RIGHTS RESERVED
       </div>
-      <div class="flex items-center gap-6">
+      <div class="flex items-center justify-center sm:justify-end gap-6">
         <button id="footer-resume-btn" type="button" class="hover:text-crimson transition-colors">RESUME</button>
         <button id="copy-tg-btn" type="button" class="hover:text-crimson transition-colors">TELEGRAM</button>
         <a href="https://github.com/noirholm" target="_blank" rel="noopener noreferrer" class="hover:text-crimson transition-colors">GITHUB</a>
@@ -2020,7 +2022,10 @@
           window.__startHeroAutoSequence && window.__startHeroAutoSequence();
           window.__startCanonEventBgm && window.__startCanonEventBgm();
         }
-        preloaderEl.addEventListener('click', finishIntro);
+        preloaderEl.addEventListener('click', () => {
+          introSfx.ensure();
+          if (window.__unlockAllAudio) window.__unlockAllAudio();
+        });
 
         const lenMain = sigPathMain.getTotalLength();
         const lenUnder = sigSingleUnder.getTotalLength();
@@ -2365,14 +2370,21 @@
         let curX = window.innerWidth * 0.5, curY = window.innerHeight * 0.5;
         let tgtX = curX, tgtY = curY;
 
+        let cursorRaf = 0;
+        function wakeCursor() {
+          if (!cursorRaf) cursorRaf = requestAnimationFrame(animateCursor);
+        }
+
         window.addEventListener('pointermove', (e) => {
           if (e.pointerType === 'touch') return;
           tgtX = e.clientX;
           tgtY = e.clientY;
           noirCursor.classList.add('is-visible');
 
-          heroSpotlight.style.left = `${(e.clientX / window.innerWidth) * 100}%`;
-          heroSpotlight.style.top = `${(e.clientY / window.innerHeight) * 100}%`;
+          if (sectionVis.hero) {
+            heroSpotlight.style.left = `${(e.clientX / window.innerWidth) * 100}%`;
+            heroSpotlight.style.top = `${(e.clientY / window.innerHeight) * 100}%`;
+          }
 
           const el = e.target;
           const isClose = !!(
@@ -2391,10 +2403,11 @@
           targetState = isClose ? 'close' : (isInteractive ? 'arrow' : 'plus');
           noirCursor.classList.toggle('state-close', targetState === 'close');
           noirCursor.classList.toggle('state-arrow', targetState === 'arrow');
-        });
+          wakeCursor();
+        }, { passive: true });
 
-        window.addEventListener('pointerdown', () => noirCursor.classList.add('is-pressed'));
-        window.addEventListener('pointerup', () => noirCursor.classList.remove('is-pressed'));
+        window.addEventListener('pointerdown', () => { noirCursor.classList.add('is-pressed'); wakeCursor(); }, { passive: true });
+        window.addEventListener('pointerup', () => { noirCursor.classList.remove('is-pressed'); wakeCursor(); }, { passive: true });
         document.addEventListener('mouseleave', () => noirCursor.classList.remove('is-visible'));
 
         function setLine(node, pts) {
@@ -2412,7 +2425,7 @@
           for (let i = 0; i < 4; i++) {
             maxDelta += Math.abs(tgt.h[i] - curShape.h[i]) + Math.abs(tgt.v[i] - curShape.v[i]) + Math.abs(tgt.s[i] - curShape.s[i]);
           }
-          if (maxDelta > 0.05) {
+          if (maxDelta > 0.05 && !document.hidden) {
             curX += dx * 0.34;
             curY += dy * 0.34;
             for (let i = 0; i < 4; i++) {
@@ -2429,10 +2442,11 @@
             setLine(lineS, curShape.s);
             lineS.style.opacity = curShape.sOp.toFixed(3);
             noirCursor.style.transform = `translate3d(${(curX + curShape.ox).toFixed(1)}px, ${(curY + curShape.oy).toFixed(1)}px, 0)`;
+            cursorRaf = requestAnimationFrame(animateCursor);
+          } else {
+            cursorRaf = 0;
           }
-          requestAnimationFrame(animateCursor);
         }
-        requestAnimationFrame(animateCursor);
       } else {
         window.addEventListener('pointermove', (e) => {
           if (e.pointerType === 'touch') return;
@@ -2865,7 +2879,7 @@
           uniforms.uScrollVel.value = heroSeqState.scrollVel;
           uniforms.uRippleTime.value = heroSeqState.rippleTime;
 
-          if (sectionVis.hero) {
+          if (sectionVis.hero && !document.hidden) {
             renderer.render(scene, camera);
           }
           requestAnimationFrame(loopGL);
@@ -3209,29 +3223,27 @@
         smoothDMX += (deckMX - smoothDMX) * 0.09;
         smoothDMY += (deckMY - smoothDMY) * 0.09;
 
-        // Viewport gate: stop spinning idle rAF completely when #work is off-screen and settled
+        // Idle & viewport gate: sleep rAF completely whenever settled (zero idle CPU/GPU)
         const workSettled =
           Math.abs(workSplitTarget - workSplitCurrent) < 0.0005 &&
           Math.abs(workTarget - workCurrent) < 0.0005 &&
           Math.abs(workSpringVel) < 0.002 &&
           Math.abs(deckMX - smoothDMX) < 0.002 &&
           Math.abs(deckMY - smoothDMY) < 0.002;
-        if (!sectionVis.work && workSettled) {
+        if (document.hidden || workSettled) {
           deck4DRaf = 0;
           return;
         }
 
-        // Scroll-driven split with silky damped ease (starts only once centered, never snaps)
-        const splitAlpha = 1 - Math.exp(-dt * 8.2);
+        // Slow, velvety damped ease (no sudden jump even on fast wheel flicks)
+        const splitAlpha = 1 - Math.exp(-dt * 3.8);
         workSplitCurrent += (workSplitTarget - workSplitCurrent) * splitAlpha;
         if (Math.abs(workSplitTarget - workSplitCurrent) < 0.0004) {
           workSplitCurrent = workSplitTarget;
         }
         updateAccentFlowTargets();
 
-        const alignEase = workSplitCurrent < 0.5
-          ? 4 * workSplitCurrent * workSplitCurrent * workSplitCurrent
-          : 1 - Math.pow(-2 * workSplitCurrent + 2, 3) / 2;
+        const alignEase = 1 - Math.pow(1 - workSplitCurrent, 3);
         const centerFactor = 1 - alignEase;
 
         if (workIndexCol) {
@@ -3245,26 +3257,24 @@
           rowAlignNodes[i].style.transform = `translate3d(${shift.toFixed(2)}px, 0, 0)`;
         }
         if (workMetaBlock) {
-          const metaAlpha = smoothstep(0.42, 0.94, workSplitCurrent);
+          const metaAlpha = smoothstep(0.38, 0.94, workSplitCurrent);
           workMetaBlock.style.opacity = metaAlpha.toFixed(3);
           workMetaBlock.style.transform = `translate3d(0, ${((1 - metaAlpha) * 12).toFixed(1)}px, 0)`;
           workMetaBlock.style.pointerEvents = metaAlpha > 0.35 ? 'auto' : 'none';
         }
 
-        // Seamless diagonal glide-in with soft opacity feather (zero binary pop)
-        const cardT = smoothstep(0.0, 1.0, workSplitCurrent);
-        const enterEase = cardT < 0.5
-          ? 4 * cardT * cardT * cardT
-          : 1 - Math.pow(-2 * cardT + 2, 3) / 2;
+        // Gentle, single-curve easeOutCubic glide-in (zero degree-9 mid-curve spike or sudden jump)
+        const cardT = clamp(workSplitCurrent, 0, 1);
+        const enterEase = 1 - Math.pow(1 - cardT, 3);
         const enterInv = 1 - enterEase;
-        const vwNow = window.innerWidth;
-        const vhNow = window.innerHeight;
-        const enterX = enterInv * Math.max(vwNow * 0.72, 660);
-        const enterY = -enterInv * Math.max(vhNow * 0.44, 310);
-        const enterZ = -enterInv * 130;
-        const enterRZ = enterInv * 9.5;
-        const enterScale = 1 - enterInv * 0.09;
-        const deckAlpha = smoothstep(0.0, 0.34, cardT);
+        const vwNow = layoutCache.vw || window.innerWidth;
+        const vhNow = layoutCache.vh || window.innerHeight;
+        const enterX = enterInv * Math.min(vwNow * 0.46, 460);
+        const enterY = -enterInv * Math.min(vhNow * 0.14, 110);
+        const enterZ = -enterInv * 85;
+        const enterRZ = enterInv * 5.0;
+        const enterScale = 1 - enterInv * 0.055;
+        const deckAlpha = smoothstep(0.0, 0.42, cardT);
 
         // Clean pointer-reactive 3D camera orbit + 45-degree diagonal entrance
         const velTilt = clamp(workSpringVel * 1.8, -6, 6);
@@ -3907,8 +3917,8 @@
           // Part 1 (0.00-0.33): Calm soft monochrome noir, 0% red joint glow, soft contrast
           // Part 2 (0.33-0.67): Higher chiaroscuro contrast + subtle restrained crimson joint glow
           // Part 3 (0.67-1.00): Deepest obsidian contrast + focused crimson joint aura into nholm.
-          if (!sectionVis.about) {
-            requestAnimationFrame(animateCorridor);
+          if (!sectionVis.about || document.hidden) {
+            corridorRaf = 0;
             return;
           }
           const p = corridorState.progress;
@@ -3976,9 +3986,15 @@
           sigMat.opacity = 0.74 + smoothstep(0.18, 0.85, corridorState.progress) * 0.26;
 
           renderer.render(scene, camera);
-          requestAnimationFrame(animateCorridor);
+          corridorRaf = requestAnimationFrame(animateCorridor);
         }
-        requestAnimationFrame(animateCorridor);
+        let corridorRaf = 0;
+        window.__wakeCorridor = () => {
+          if (!corridorRaf && sectionVis.about && !document.hidden) {
+            corridorRaf = requestAnimationFrame(animateCorridor);
+          }
+        };
+        if (sectionVis.about) corridorRaf = requestAnimationFrame(animateCorridor);
       }
       initCorridorWebGL();
 
@@ -4200,6 +4216,7 @@
         aboutTop: 0, aboutH: 1, aboutSpan: 1,
         contactTop: 0, contactH: 1,
         bgmSlotTop: 0,
+        footerTop: 0,
         bgmBtnW: 136,
         bgmBtnH: 28,
         seqTops: []
@@ -4234,6 +4251,10 @@
         const slotEl = document.getElementById('bgm-footer-slot');
         if (slotEl) {
           layoutCache.bgmSlotTop = slotEl.getBoundingClientRect().top + sy;
+        }
+        const footDivEl = document.getElementById('footer-divider') || document.getElementById('page-footer');
+        if (footDivEl) {
+          layoutCache.footerTop = footDivEl.getBoundingClientRect().top + sy;
         }
         const bBtn = document.getElementById('bgm-toggle-btn');
         if (bBtn) {
@@ -4398,9 +4419,8 @@
       }
 
       const bgmDockBtn = document.getElementById('bgm-toggle-btn');
-      const bgmFooterSlot = document.getElementById('bgm-footer-slot');
-      let bgmDocked = false;
       let bgmSlideT = 0;
+      let bgmTargetT = 0;
       let bgmDockRaf = 0;
       let bgmDockLastTs = 0;
 
@@ -4409,30 +4429,21 @@
       }
 
       function applyBgmDockTransform() {
-        if (!bgmDockBtn || !bgmFooterSlot) return;
+        if (!bgmDockBtn) return;
         if (bgmSlideT <= 0.0005) {
           bgmDockBtn.style.transform = 'translate3d(0px, 0px, 0)';
           return;
         }
-        const btnW = bgmDockBtn.offsetWidth || 120;
         const edgeInset = layoutCache.vw < 768 ? 16 : 24;
-        const btnW_c = layoutCache.bgmBtnW || btnW || 136;
-        const btnH = layoutCache.bgmBtnH || 28;
-        const centerShift = Math.max(0, layoutCache.vw * 0.5 - btnW_c * 0.5 - edgeInset);
+        const btnW = layoutCache.bgmBtnW || bgmDockBtn.offsetWidth || 136;
+        const centerShift = Math.max(0, layoutCache.vw * 0.5 - btnW * 0.5 - edgeInset);
         const x = easeInOutCubic(bgmSlideT) * centerShift;
-
-        const slotTop = layoutCache.bgmSlotTop - window.scrollY;
-        const restTop = layoutCache.vh - edgeInset - btnH;
-        const slotDeltaY = Math.min(0, slotTop - restTop);
-        // Once settled (bgmSlideT === 1), y locks 1:1 to slotRect.top with zero spring/gumminess
-        const settleWeight = bgmSlideT >= 0.999 ? 1 : smoothstep(0.32, 1.0, bgmSlideT);
-        const y = slotDeltaY * settleWeight;
-
-        bgmDockBtn.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+        // Strictly horizontal (left <-> center) movement only; zero vertical jump at any scroll speed
+        bgmDockBtn.style.transform = `translate3d(${x.toFixed(2)}px, 0px, 0)`;
       }
 
       function stepBgmDock(ts) {
-        if (!bgmDockBtn || !bgmFooterSlot) {
+        if (!bgmDockBtn) {
           bgmDockRaf = 0;
           return;
         }
@@ -4440,21 +4451,16 @@
         const dt = Math.min(48, ts - bgmDockLastTs);
         bgmDockLastTs = ts;
 
-        const targetT = bgmDocked ? 1 : 0;
-        const dur = bgmDocked ? 580 : 480;
-        if (targetT > bgmSlideT) {
-          bgmSlideT = Math.min(1, bgmSlideT + dt / dur);
-        } else if (targetT < bgmSlideT) {
-          bgmSlideT = Math.max(0, bgmSlideT - dt / dur);
+        const alpha = 1 - Math.exp(-dt * 0.015);
+        bgmSlideT += (bgmTargetT - bgmSlideT) * alpha;
+        if (Math.abs(bgmTargetT - bgmSlideT) < 0.001) {
+          bgmSlideT = bgmTargetT;
         }
-
         applyBgmDockTransform();
 
-        if (Math.abs(targetT - bgmSlideT) > 0.0005) {
+        if (Math.abs(bgmTargetT - bgmSlideT) > 0.001) {
           bgmDockRaf = requestAnimationFrame(stepBgmDock);
         } else {
-          bgmSlideT = targetT;
-          applyBgmDockTransform();
           bgmDockRaf = 0;
           bgmDockLastTs = 0;
         }
@@ -4468,28 +4474,27 @@
       }
 
       function syncBgmFooterDock(y) {
-        if (!bgmDockBtn || !bgmFooterSlot) return;
-        const slotTop = layoutCache.bgmSlotTop - y;
-        const shouldDock = bgmDocked
-          ? slotTop <= layoutCache.vh + 170
-          : slotTop <= layoutCache.vh + 120;
-        if (shouldDock !== bgmDocked) {
-          bgmDocked = shouldDock;
+        if (!bgmDockBtn || !layoutCache.footerTop) return;
+        const footerTop = layoutCache.footerTop - y;
+        const edgeInset = layoutCache.vw < 768 ? 16 : 24;
+        const capsuleBottom = layoutCache.vh - edgeInset;
+        // Slide strictly based on footer distance right as the footer nears/reaches the capsule
+        bgmTargetT = clamp((capsuleBottom + 16 - footerTop) / 72, 0, 1);
+        if (Math.abs(bgmTargetT - bgmSlideT) > 0.001) {
           ensureBgmDockLoop();
-        }
-        if (bgmDocked || bgmSlideT > 0) {
+        } else if (bgmSlideT > 0) {
           applyBgmDockTransform();
         }
       }
 
       window.addEventListener('resize', () => {
-        if (bgmDocked || bgmSlideT > 0) applyBgmDockTransform();
+        if (bgmSlideT > 0 || bgmTargetT > 0) applyBgmDockTransform();
       });
       if (typeof ResizeObserver !== 'undefined' && bgmDockBtn) {
         new ResizeObserver(() => {
           layoutCache.bgmBtnW = bgmDockBtn.offsetWidth || 136;
           layoutCache.bgmBtnH = bgmDockBtn.offsetHeight || 28;
-          if (bgmDocked || bgmSlideT > 0) applyBgmDockTransform();
+          if (bgmSlideT > 0 || bgmTargetT > 0) applyBgmDockTransform();
         }).observe(bgmDockBtn);
       }
 
@@ -4605,7 +4610,7 @@
 
           // Card starts entering ONLY once Selected Work reaches absolute screen center (wTop <= 0)
           const splitStartTop = 0;
-          const splitSpanPx = Math.max(300, vh * 0.44);
+          const splitSpanPx = Math.max(520, vh * 0.78);
           if (wTop <= vh * 0.85 && wBottom >= 0) {
             workSplitTarget = clamp((splitStartTop - wTop) / splitSpanPx, 0, 1);
             workCardsActive = workSplitTarget > 0.28;
@@ -4626,6 +4631,7 @@
         // 3) About Me 3D Corridor scrub
         if (sectionVis.about || prevAboutVis) {
           prevAboutVis = sectionVis.about;
+          if (sectionVis.about && window.__wakeCorridor) window.__wakeCorridor();
           const aProg = clamp(-aTop / layoutCache.aboutSpan, 0, 1);
           corridorState.progress = aProg;
 
@@ -4934,7 +4940,14 @@
       const bgmAudio = document.getElementById('bgm-audio');
       const bgmBtn = document.getElementById('bgm-toggle-btn');
       const BGM_TARGET_VOL = 0.36;
+      const AUDIO_PREF_KEY = 'nholm_audio_pref';
       let bgmUserMuted = false;
+      try {
+        bgmUserMuted = localStorage.getItem(AUDIO_PREF_KEY) === 'muted';
+      } catch (e) {}
+      function saveAudioPref(isMuted) {
+        try { localStorage.setItem(AUDIO_PREF_KEY, isMuted ? 'muted' : 'on'); } catch (e) {}
+      }
       let bgmFadeRaf = null;
 
       function fadeBgmTo(targetVol, durationMs, onDone) {
@@ -4963,7 +4976,7 @@
       }
 
       const heroWalkAudio = document.getElementById('hero-walk-audio');
-      const WALK_TARGET_VOL = 0.72;
+      const WALK_TARGET_VOL = 0.35;
       let walkStarted = false;
 
       function tryStartHeroWalkAudio(offsetSec = 0) {
@@ -5030,14 +5043,34 @@
         bgmAudio.addEventListener('loadeddata', () => tryStartBgm(false), { once: true });
       }
 
-      // Capture-phase gesture unlock: any click, tap, or key press anywhere on the page starts audible playback immediately
-      function unlockBgmOnGesture(e) {
-        if (bgmUserMuted) {
-          detachBgmUnlock();
+      let audioPrimed = false;
+      function unlockAllAudio() {
+        if (bgmUserMuted) return;
+        saveAudioPref(false);
+        introSfx.ensure();
+        const duringIntro = document.body.classList.contains('intro-active');
+        if (duringIntro) {
+          // Prime both media elements silently during the intro click so they autoplay cleanly right after the intro
+          if (!audioPrimed) {
+            audioPrimed = true;
+            [bgmAudio, heroWalkAudio].forEach((el) => {
+              if (!el) return;
+              const prevMuted = el.muted;
+              el.muted = true;
+              const pr = el.play();
+              if (pr && typeof pr.then === 'function') {
+                pr.then(() => {
+                  if (document.body.classList.contains('intro-active')) {
+                    el.pause();
+                    try { el.currentTime = 0; } catch (e) {}
+                  }
+                  el.muted = prevMuted;
+                }).catch(() => { el.muted = prevMuted; });
+              }
+            });
+          }
           return;
         }
-        if (e && e.target && e.target.closest && e.target.closest('#bgm-toggle-btn')) return;
-        introSfx.ensure();
         if (bgmAudio && (bgmAudio.paused || bgmAudio.muted)) {
           tryStartBgm(true);
         }
@@ -5045,7 +5078,24 @@
           tryStartHeroWalkAudio(heroSeqState.autoElapsed);
         }
       }
+      window.__unlockAllAudio = unlockAllAudio;
+
+      // Capture-phase gesture unlock: any click, tap, or key press anywhere on the page unlocks audio immediately
+      function unlockBgmOnGesture(e) {
+        if (bgmUserMuted) {
+          detachBgmUnlock();
+          return;
+        }
+        if (e && e.target && e.target.closest && e.target.closest('#bgm-toggle-btn')) return;
+        unlockAllAudio();
+      }
       BGM_UNLOCK_EVENTS.forEach((evt) => document.addEventListener(evt, unlockBgmOnGesture, { capture: true, passive: true }));
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          if (sectionVis.about && window.__wakeCorridor) window.__wakeCorridor();
+          if (sectionVis.work) wake4DDeck();
+        }
+      });
       // Attempt immediate unmuted autoplay on load (works when browser autoplay policy allows it)
       tryStartBgm(false);
       window.addEventListener('load', () => tryStartBgm(false), { once: true });
@@ -5055,6 +5105,7 @@
           if (bgmAudio.paused || bgmAudio.muted) {
             bgmUserMuted = false;
             window.__bgmUserMuted = false;
+            saveAudioPref(false);
             detachBgmUnlock();
             bgmAudio.muted = false;
             bgmAudio.volume = 0.02;
@@ -5068,6 +5119,7 @@
           } else {
             bgmUserMuted = true;
             window.__bgmUserMuted = true;
+            saveAudioPref(true);
             if (heroWalkAudio && !heroWalkAudio.paused) {
               heroWalkAudio.pause();
             }
