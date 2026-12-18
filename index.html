@@ -1527,8 +1527,8 @@
   </nav>
 
   <!-- Background Music: canon-event -->
-  <audio id="bgm-audio" src="artifacts/file_generation/ttl=63d/intermediate/canon-event.mp3" autoplay loop preload="auto" data-track="canon-event"></audio>
-  <audio id="hero-walk-audio" src="artifacts/file_generation/ttl=63d/intermediate/hero-walk-sfx.mp3" preload="auto"></audio>
+  <audio id="bgm-audio" src="./assets/audio/canon-event.mp3" autoplay loop preload="auto" data-track="canon-event"></audio>
+  <audio id="hero-walk-audio" src="./assets/audio/hero-walk-sfx.mp3" preload="auto"></audio>
   <button id="bgm-toggle-btn" type="button" aria-label="Toggle canon-event background music" title="canon-event">
     <span class="bgm-bars" aria-hidden="true">
       <span class="bgm-bar"></span>
@@ -1740,7 +1740,7 @@
               <span class="whitespace-nowrap shrink-0">2020 &mdash; <span class="auto-year">2026</span></span>
               <span class="w-3.5 lg:w-4 h-[1px] bg-crimson shrink-0"></span>
               <img
-                src="artifacts/file_generation/ttl=63d/intermediate/./assets/img/opt_nholm_sig.webp"
+                src="./assets/img/opt_nholm_sig.webp"
                 alt="nholm."
                 class="h-[16px] sm:h-[18px] lg:h-[21px] w-auto shrink-0 object-contain opacity-95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] select-none"
               />
@@ -2308,9 +2308,9 @@
           brand: 'Web Experience by nholm',
           category: 'Streetwear Fashion · Web',
           year: '2026',
-          image: 'artifacts/file_generation/ttl=63d/intermediate/./assets/img/opt_orizino_desktop.webp',
-          imageDesktop: 'artifacts/file_generation/ttl=63d/intermediate/./assets/img/opt_orizino_desktop.webp',
-          imageMobile: 'artifacts/file_generation/ttl=63d/intermediate/./assets/img/opt_orizino_mobile.webp',
+          image: './assets/img/opt_orizino_desktop.webp',
+          imageDesktop: './assets/img/opt_orizino_desktop.webp',
+          imageMobile: './assets/img/opt_orizino_mobile.webp',
           summary: 'Streetwear fashion brand whose modern e-commerce website and digital experience were designed and built by nholm.',
           description: 'Designed and engineered by nholm for the streetwear fashion label Orizino—translating its minimalist "Beyond Simplicity" aesthetic into a fast, responsive Next.js storefront across desktop and mobile.',
           highlights: [
@@ -2338,7 +2338,7 @@
           brand: 'Streaming Platform',
           category: 'Multimedia Streaming',
           year: '2025 — 2026',
-          image: 'artifacts/file_generation/ttl=63d/intermediate/./assets/img/opt_kagemi.jpg',
+          image: './assets/img/opt_kagemi.jpg',
           summary: 'A dark-mode multimedia streaming platform built for seamless playback, clean discovery, and fast cross-device delivery.',
           description: 'Kagemi is a multimedia streaming platform engineered around a distraction-free dark interface, pairing custom web player controls with responsive catalog browsing and low-latency cloud delivery.',
           highlights: [
@@ -2364,7 +2364,7 @@
           brand: 'Community Hub',
           category: 'Developer & User Hub',
           year: '2026',
-          image: 'artifacts/file_generation/ttl=63d/intermediate/./assets/img/opt_ndroix.jpg',
+          image: './assets/img/opt_ndroix.jpg',
           summary: 'A unified web community hub where developers and users gather in one place to share releases, guides, and discussions.',
           description: 'Ndroix Web brings developers and everyday users together into one organized platform—centralizing releases, guides, resources, and community conversations without fragmented channels.',
           highlights: [
@@ -2390,7 +2390,7 @@
           brand: 'Android Ecosystem',
           category: 'Android OS · System Architecture',
           year: '2026',
-          image: 'artifacts/file_generation/ttl=63d/intermediate/./assets/img/opt_xpider.jpg',
+          image: './assets/img/opt_xpider.jpg',
           summary: 'An Android 16 operating system and native utility suite engineered for minimal interface design, fluid performance, and granular system control.',
           description: 'Project Xpider unifies an Android 16 OS distribution, native companion utilities, and modular framework extensions under one disciplined visual system—built for speed, stability, and low-level precision.',
           highlights: [
@@ -4514,7 +4514,7 @@
         tunnelGroup.add(focalHalo);
 
         // Luminous nholm. Signature at the very end of the tunnel (fog: false so it stays crisp!)
-        const sigTex = new THREE.TextureLoader().load('artifacts/file_generation/ttl=63d/intermediate/./assets/img/opt_nholm_sig.webp');
+        const sigTex = new THREE.TextureLoader().load('./assets/img/opt_nholm_sig.webp');
         const sigMat = new THREE.MeshBasicMaterial({
           map: sigTex,
           transparent: true,
