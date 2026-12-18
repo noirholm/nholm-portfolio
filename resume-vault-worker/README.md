@@ -1,74 +1,44 @@
-# Noirholm Private Resume Vault (Cloudflare Workers + KV)
+# Noirholm Private Resume Vault (100% Free KV-Only — Zero Card Needed)
 
-A zero-exposure, free-tier resume delivery backend powered by **Cloudflare Workers**, **Cloudflare KV**, and the **Telegram Bot API** (no R2 bucket or billing card required).
+Zero-exposure resume delivery backend using only **Cloudflare Workers + KV + Telegram** (no R2, no credit card).
 
-## Architecture
+## PowerShell Deploy Steps (Windows)
 
-- **Private Storage:** The resume PDF is stored privately inside Cloudflare KV (`file:resume.pdf`) and never exposed at a static URL.
-- **Human-in-the-Loop Approval:** Incoming `POST /request` submissions notify your Telegram chat with inline **Approve** and **Decline** buttons.
-- **Single-Use Expiring Links:** Approving a request mints a cryptographically random, 24-hour single-use download token (`GET /download?token=...`) that automatically invalidates after use.
-- **Optional Auto-Email:** Integrates with [Resend](https://resend.com) if `RESEND_API_KEY` and `FROM_EMAIL` are configured; otherwise returns the one-time download link directly inside Telegram.
-
-## Endpoints
-
-| Method | Route | Description |
-| :--- | :--- | :--- |
-| `GET` | `/health` | Returns service health and storage mode (`kv`) |
-| `POST` | `/request` | Accepts visitor resume requests from the portfolio frontend |
-| `POST` | `/telegram-webhook` | Verified Telegram webhook handling inline Approve/Decline callbacks |
-| `GET` | `/download` | Streams the private PDF for a valid, unused single-use token |
-
-## Setup & Deployment
-
-### 1. Install Dependencies
-
-```bash
+### 1. Install Dependencies (Wrangler v4)
+```powershell
 npm install
 ```
 
-### 2. Create & Bind the KV Namespace
+### 2. Reuse Your Existing `VAULT_KV` Namespace ID
+Paste the `id` from `npx wrangler kv namespace create VAULT_KV` into `wrangler.toml` (`REPLACE_WITH_KV_NAMESPACE_ID`).
+*(If you haven't created it yet, run `npx wrangler kv namespace create VAULT_KV` first.)*
 
-```bash
-npx wrangler kv namespace create VAULT_KV
+### 3. Upload Your Resume PDF Privately into KV (up to 25 MB)
+```powershell
+npx wrangler kv key put --binding=VAULT_KV "file:resume.pdf" --path ".\your-resume.pdf" --remote
 ```
+*(To update your resume later, just re-run this exact command.)*
 
-Update `wrangler.toml` with the returned KV namespace `id`, your `TELEGRAM_CHAT_ID`, and your production `ALLOWED_ORIGIN` (e.g. `https://noirholm.github.io`).
-
-### 3. Upload Your Resume PDF Privately to KV
-
-```bash
-npx wrangler kv key put --binding=VAULT_KV "file:resume.pdf" --path "./your-resume.pdf" --remote
-```
-
-Re-run this command anytime you want to replace the stored PDF without redeploying the Worker.
-
-### 4. Configure Encrypted Secrets
-
-```bash
+### 4. Set Encrypted Secrets
+```powershell
 npx wrangler secret put TELEGRAM_BOT_TOKEN
 npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
 ```
+*(Generate any random secret for `TELEGRAM_WEBHOOK_SECRET`, e.g. in PowerShell: `[guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")`)*
 
-Optional (for automated email delivery via Resend):
-
-```bash
+Optional — auto-email via [Resend](https://resend.com):
+```powershell
 npx wrangler secret put RESEND_API_KEY
 ```
+And set `FROM_EMAIL` in `wrangler.toml`. If you skip Resend, approving a request drops the 24h single-use link straight into your Telegram chat.
 
-### 5. Deploy the Worker
-
-```bash
+### 5. Deploy Worker
+```powershell
 npx wrangler deploy
 ```
 
-### 6. Register the Telegram Webhook
-
-**macOS / Linux (curl):**
-```bash
-curl -X POST "https://api.telegram.org/bot<BOT_TOKEN>/setWebhook"   -H "Content-Type: application/json"   -d '{"url":"https://<WORKER_URL>/telegram-webhook","secret_token":"<WEBHOOK_SECRET>"}'
-```
-
-**Windows (PowerShell):**
+### 6. Register Telegram Webhook (PowerShell)
+Replace `<BOT_TOKEN>`, `<WORKER_URL>`, and `<WEBHOOK_SECRET>`:
 ```powershell
 $body = @{
   url = "https://<WORKER_URL>/telegram-webhook"
@@ -78,6 +48,5 @@ $body = @{
 Invoke-RestMethod -Method Post -Uri "https://api.telegram.org/bot<BOT_TOKEN>/setWebhook" -ContentType "application/json" -Body $body
 ```
 
-### 7. Connect the Portfolio Frontend
-
-Set `RESUME_WORKER_URL` in `index.html` to your deployed `https://<worker-name>.<subdomain>.workers.dev` URL.
+### 7. Wire to Your Portfolio
+Send me your deployed `https://noirholm-resume-vault.<subdomain>.workers.dev` URL and I will wire `RESUME_WORKER_URL` straight into `noirholm_portfolio.html`.
