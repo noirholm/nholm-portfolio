@@ -186,19 +186,11 @@
       transform: scale(1.025);
     }
     .intro-sig-svg {
-      width: min(86vw, 460px);
-      height: auto;
+      width: 100%;
+      height: 100%;
       overflow: visible;
       opacity: 0;
       visibility: hidden;
-    }
-    .intro-sig-stroke {
-      stroke: #d2d2d7;
-      stroke-width: 1.85;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-      opacity: 0;
     }
 
     /* =======================================================
@@ -1562,49 +1554,89 @@
     <div class="intro-bg" aria-hidden="true"></div>
     <div class="intro-stage">
       <div id="intro-sig-wrap" class="intro-sig-wrap">
-        <svg id="intro-sig-svg" class="intro-sig-svg" viewBox="0 0 212 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NOIRHOLM signature">
+        <svg id="intro-sig-svg" class="intro-sig-svg" viewBox="0 0 1080 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="nholm to noirholm signature">
           <defs>
-            <filter id="red-dot-glow" x="-180%" y="-180%" width="460%" height="460%">
-              <feGaussianBlur stdDeviation="2.4" result="blur" />
+            <filter id="red-dot-glow" x="-150%" y="-150%" width="400%" height="400%">
+              <feGaussianBlur stdDeviation="4.8" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
+
+            <clipPath id="clip-sig-n">
+              <polygon points="0,0 355,0 330,130 318,162 315,186 292,208 245,260 220,300 0,300" />
+            </clipPath>
+            <clipPath id="clip-sig-holm">
+              <polygon points="362,0 900,0 900,300 225,300 265,245 302,205 322,182 332,162 346,136" />
+            </clipPath>
+
+            <!-- Pure vector calligraphic nholm signature shape (no raster image) -->
+            <path id="nholm-sig-shape" d="M895.2 148.8Q896.5 145.5 895.8 143.5Q895.0 141.5 892.0 139.0Q889.0 136.5 881.5 134.2Q874.0 132.0 870.8 132.0Q867.5 132.0 866.8 131.5Q866.0 131.0 855.2 131.0Q844.5 131.0 843.8 131.5Q843.0 132.0 833.8 132.5Q824.5 133.0 823.8 133.5Q823.0 134.0 816.8 134.5Q810.5 135.0 804.8 136.5Q799.0 138.0 791.8 139.0Q784.5 140.0 768.5 144.0Q752.5 148.0 732.5 154.5Q712.5 161.0 702.8 165.0Q693.0 169.0 687.0 171.0Q681.0 173.0 677.8 173.5Q674.5 174.0 673.0 173.0Q671.5 172.0 671.0 169.2Q670.5 166.5 675.0 154.2Q679.5 142.0 678.2 139.8Q677.0 137.5 674.2 137.2Q671.5 137.0 668.0 138.8Q664.5 140.5 657.2 146.2Q650.0 152.0 645.8 156.5Q641.5 161.0 638.8 163.0Q636.0 165.0 635.8 164.2Q635.5 163.5 638.5 157.8Q641.5 152.0 642.0 148.8Q642.5 145.5 641.5 143.5Q640.5 141.5 639.2 140.8Q638.0 140.0 635.2 140.0Q632.5 140.0 629.5 141.5Q626.5 143.0 621.2 147.0Q616.0 151.0 609.5 157.2Q603.0 163.5 602.2 163.5Q601.5 163.5 601.8 162.5Q602.0 161.5 604.8 158.5Q607.5 155.5 611.5 149.2Q615.5 143.0 615.2 140.8Q615.0 138.5 612.8 138.2Q610.5 138.0 600.5 143.8Q590.5 149.5 559.0 173.2Q527.5 197.0 524.8 198.2Q522.0 199.5 521.8 197.5Q521.5 195.5 526.2 185.5Q531.0 175.5 536.8 167.2Q542.5 159.0 547.0 153.5Q551.5 148.0 559.5 140.2Q567.5 132.5 568.5 130.8Q569.5 129.0 576.8 121.8Q584.0 114.5 585.8 113.5Q587.5 112.5 612.5 87.5Q637.5 62.5 642.0 57.0Q646.5 51.5 648.0 48.8Q649.5 46.0 649.2 44.2Q649.0 42.5 647.8 42.2Q646.5 42.0 640.0 44.8Q633.5 47.5 626.2 52.2Q619.0 57.0 608.0 65.5Q597.0 74.0 589.2 81.5Q581.5 89.0 579.8 90.0Q578.0 91.0 572.8 96.2Q567.5 101.5 567.0 102.8Q566.5 104.0 571.0 100.0Q575.5 96.0 592.0 84.0Q608.5 72.0 609.5 71.8Q610.5 71.5 610.5 72.2Q610.5 73.0 604.5 78.5Q598.5 84.0 596.8 85.0Q595.0 86.0 592.2 89.0Q589.5 92.0 587.8 93.0Q586.0 94.0 581.8 98.5Q577.5 103.0 575.8 104.0Q574.0 105.0 566.5 112.5Q559.0 120.0 551.2 129.0Q543.5 138.0 540.8 139.5Q538.0 141.0 527.0 145.0Q516.0 149.0 512.2 149.5Q508.5 150.0 508.0 149.5Q507.5 149.0 507.5 145.8Q507.5 142.5 506.2 140.0Q505.0 137.5 503.0 135.5Q501.0 133.5 497.5 132.2Q494.0 131.0 491.2 131.0Q488.5 131.0 484.5 132.0Q480.5 133.0 477.0 134.8Q473.5 136.5 468.5 141.2Q463.5 146.0 435.8 165.8Q408.0 185.5 401.5 189.5Q395.0 193.5 394.8 192.5Q394.5 191.5 397.8 185.5Q401.0 179.5 407.2 170.2Q413.5 161.0 419.8 153.0Q426.0 145.0 427.2 142.0Q428.5 139.0 427.5 136.5Q426.5 134.0 424.8 133.0Q423.0 132.0 417.2 132.0Q411.5 132.0 406.0 133.5Q400.5 135.0 393.5 138.2Q386.5 141.5 381.5 144.5Q376.5 147.5 366.8 154.8Q357.0 162.0 349.8 169.0Q342.5 176.0 339.8 178.0Q337.0 180.0 337.0 178.8Q337.0 177.5 363.8 141.8Q390.5 106.0 392.0 104.8Q393.5 103.5 399.5 95.8Q405.5 88.0 407.5 86.2Q409.5 84.5 410.5 82.8Q411.5 81.0 414.0 78.8Q416.5 76.5 417.5 74.8Q418.5 73.0 421.0 70.8Q423.5 68.5 424.5 66.8Q425.5 65.0 428.5 62.2Q431.5 59.5 432.5 57.8Q433.5 56.0 437.5 52.2Q441.5 48.5 442.5 46.8Q443.5 45.0 447.5 41.2Q451.5 37.5 452.5 35.8Q453.5 34.0 460.0 27.2Q466.5 20.5 471.0 13.8Q475.5 7.0 475.2 5.2Q475.0 3.5 473.2 3.2Q471.5 3.0 467.5 5.2Q463.5 7.5 457.8 11.8Q452.0 16.0 436.5 31.0Q421.0 46.0 420.0 47.8Q419.0 49.5 411.5 57.8Q404.0 66.0 391.0 83.0Q378.0 100.0 356.5 130.8Q335.0 161.5 323.0 171.0Q311.0 180.5 310.2 180.2Q309.5 180.0 310.2 178.2Q311.0 176.5 320.2 162.2Q329.5 148.0 329.2 145.2Q329.0 142.5 326.5 141.2Q324.0 140.0 322.2 140.0Q320.5 140.0 315.5 141.5Q310.5 143.0 303.5 146.2Q296.5 149.5 285.2 156.2Q274.0 163.0 274.0 162.2Q274.0 161.5 285.2 150.0Q296.5 138.5 298.5 135.2Q300.5 132.0 301.0 129.8Q301.5 127.5 300.0 124.8Q298.5 122.0 293.8 120.0Q289.0 118.0 285.2 118.0Q281.5 118.0 280.8 117.5Q280.0 117.0 270.2 117.5Q260.5 118.0 259.8 118.5Q259.0 119.0 249.2 120.0Q239.5 121.0 238.8 121.5Q238.0 122.0 228.8 123.5Q219.5 125.0 216.8 126.0Q214.0 127.0 212.2 127.0Q210.5 127.0 193.0 131.5Q175.5 136.0 159.5 141.0Q143.5 146.0 105.5 161.0Q67.5 176.0 43.0 187.8Q18.5 199.5 18.0 200.2Q17.5 201.0 15.0 202.2Q12.5 203.5 26.0 197.0Q39.5 190.5 59.0 182.5Q78.5 174.5 96.2 168.5Q114.0 162.5 115.8 161.5Q117.5 160.5 138.0 154.0Q158.5 147.5 185.0 140.5Q211.5 133.5 213.2 133.5Q215.0 133.5 220.8 132.0Q226.5 130.5 228.8 130.5Q231.0 130.5 234.2 129.5Q237.5 128.5 240.8 128.5Q244.0 128.5 248.8 127.5Q253.5 126.5 258.8 126.5Q264.0 126.5 264.8 126.0Q265.5 125.5 271.2 126.0Q277.0 126.5 279.0 128.0Q281.0 129.5 281.0 130.8Q281.0 132.0 279.5 134.8Q278.0 137.5 251.5 166.2Q225.0 195.0 216.0 206.5Q207.0 218.0 202.5 225.2Q198.0 232.5 198.5 232.8Q199.0 233.0 212.5 219.8Q226.0 206.5 245.8 191.2Q265.5 176.0 279.5 167.5Q293.5 159.0 298.5 156.8Q303.5 154.5 306.2 154.0Q309.0 153.5 309.2 154.2Q309.5 155.0 304.2 164.2Q299.0 173.5 298.0 176.5Q297.0 179.5 297.2 183.8Q297.5 188.0 299.5 189.2Q301.5 190.5 303.8 190.0Q306.0 189.5 312.8 185.0Q319.5 180.5 322.5 177.8Q325.5 175.0 326.2 175.5Q327.0 176.0 313.8 194.8Q300.5 213.5 290.5 229.5Q280.5 245.5 270.2 265.0Q260.0 284.5 258.5 288.0Q257.0 291.5 257.5 291.8Q258.0 292.0 269.0 275.8Q280.0 259.5 289.8 246.2Q299.5 233.0 309.0 221.0Q318.5 209.0 326.0 201.2Q333.5 193.5 334.5 191.8Q335.5 190.0 338.8 186.8Q342.0 183.5 343.8 182.5Q345.5 181.5 350.2 176.5Q355.0 171.5 364.5 164.0Q374.0 156.5 379.8 152.8Q385.5 149.0 394.5 144.8Q403.5 140.5 405.8 140.2Q408.0 140.0 408.5 141.0Q409.0 142.0 399.2 156.8Q389.5 171.5 384.8 182.0Q380.0 192.5 379.5 196.8Q379.0 201.0 379.8 202.5Q380.5 204.0 382.0 204.8Q383.5 205.5 389.8 202.8Q396.0 200.0 402.0 196.0Q408.0 192.0 429.8 176.0Q451.5 160.0 452.2 160.5Q453.0 161.0 451.5 163.2Q450.0 165.5 448.0 171.5Q446.0 177.5 446.0 182.2Q446.0 187.0 447.0 189.5Q448.0 192.0 449.8 193.8Q451.5 195.5 452.5 196.0Q453.5 196.5 457.2 196.0Q461.0 195.5 467.5 192.0Q474.0 188.5 479.8 184.0Q485.5 179.5 490.0 175.0Q494.5 170.5 500.0 162.8Q505.5 155.0 509.8 154.2Q514.0 153.5 520.0 151.5Q526.0 149.5 531.2 147.0Q536.5 144.5 537.0 144.8Q537.5 145.0 537.0 146.5Q536.5 148.0 530.0 157.2Q523.5 166.5 519.8 174.0Q516.0 181.5 514.5 186.0Q513.0 190.5 512.5 195.8Q512.0 201.0 513.0 202.8Q514.0 204.5 515.8 205.5Q517.5 206.5 519.8 206.0Q522.0 205.5 526.5 202.8Q531.0 200.0 549.0 186.2Q567.0 172.5 575.8 166.5Q584.5 160.5 585.0 161.2Q585.5 162.0 580.0 169.2Q574.5 176.5 570.8 184.0Q567.0 191.5 567.2 194.8Q567.5 198.0 569.8 198.2Q572.0 198.5 577.8 194.0Q583.5 189.5 593.8 180.0Q604.0 170.5 614.8 162.2Q625.5 154.0 626.2 154.5Q627.0 155.0 623.0 162.8Q619.0 170.5 617.5 175.0Q616.0 179.5 616.5 181.8Q617.0 184.0 618.5 184.8Q620.0 185.5 622.8 184.0Q625.5 182.5 626.8 181.0Q628.0 179.5 629.8 178.5Q631.5 177.5 636.8 172.0Q642.0 166.5 643.8 165.5Q645.5 164.5 652.5 158.0Q659.5 151.5 660.0 152.2Q660.5 153.0 659.2 156.2Q658.0 159.5 657.5 163.8Q657.0 168.0 656.5 168.8Q656.0 169.5 656.5 172.8Q657.0 176.0 659.2 178.8Q661.5 181.5 663.5 182.5Q665.5 183.5 668.8 183.5Q672.0 183.5 680.5 181.0Q689.0 178.5 707.2 171.5Q725.5 164.5 743.5 158.5Q761.5 152.5 789.0 146.5Q816.5 140.5 825.2 139.5Q834.0 138.5 834.8 138.0Q835.5 137.5 839.2 137.5Q843.0 137.5 843.8 137.0Q844.5 136.5 849.2 136.5Q854.0 136.5 854.8 136.0Q855.5 135.5 862.2 135.5Q869.0 135.5 869.8 136.0Q870.5 136.5 875.8 137.0Q881.0 137.5 886.0 139.8Q891.0 142.0 892.0 143.8Q893.0 145.5 893.0 148.2Q893.0 151.0 891.2 153.5Q889.5 156.0 891.8 154.0Q894.0 152.0 895.2 148.8Z M487.2 155.5Q491.0 155.5 491.2 156.2Q491.5 157.0 490.8 158.2Q490.0 159.5 486.5 162.8Q483.0 166.0 482.0 167.8Q481.0 169.5 477.0 172.8Q473.0 176.0 469.2 180.0Q465.5 184.0 463.0 185.5Q460.5 187.0 460.0 186.5Q459.5 186.0 459.5 183.2Q459.5 180.5 460.5 177.0Q461.5 173.5 464.2 168.0Q467.0 162.5 469.2 159.2Q471.5 156.0 473.0 154.5Q474.5 153.0 479.0 154.2Q483.5 155.5 487.2 155.5Z M480.2 147.5Q480.0 146.5 483.2 143.2Q486.5 140.0 488.5 139.2Q490.5 138.5 492.5 139.5Q494.5 140.5 495.2 141.5Q496.0 142.5 496.0 145.8Q496.0 149.0 495.0 150.5Q494.0 152.0 488.8 151.0Q483.5 150.0 482.0 149.2Q480.5 148.5 480.2 147.5Z" fill="#d2d1d6" fill-rule="evenodd" />
+
+            <!-- Refined calligraphic drawing mask -->
+            <mask id="nholm-reveal-mask" maskUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="900" height="300" fill="black" />
+              <path
+                id="sig-path-main"
+                d="M 8 206 C 72 172, 152 138, 248 122 C 288 116, 304 128, 272 158 C 242 186, 212 216, 198 232 C 232 192, 278 152, 314 148 C 330 146, 314 174, 302 182 C 344 136, 404 72, 468 12 C 446 42, 366 138, 258 290 C 314 214, 376 144, 416 138 C 430 136, 408 174, 386 196 C 424 182, 464 136, 496 140 C 512 144, 488 184, 456 186 C 440 186, 452 152, 488 148 C 534 142, 586 92, 646 48 C 618 82, 558 148, 520 198 C 556 168, 592 142, 606 146 C 614 150, 588 182, 574 190 C 604 162, 634 142, 646 148 C 652 152, 632 174, 622 182 C 652 156, 676 144, 682 152 C 686 158, 668 176, 674 178 C 708 174, 774 144, 844 134 C 878 130, 898 138, 886 158"
+                stroke="white"
+                stroke-width="46"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+                opacity="0"
+              />
+            </mask>
           </defs>
 
-          <!-- Pure vector architectural NOIRHOLM strokes -->
-          <path class="intro-sig-stroke" d="M 6 26 L 6 10 L 20 26 L 20 10" />
-          <path class="intro-sig-stroke" d="M 39 10 C 44 10 46.5 13.5 46.5 18 C 46.5 22.5 44 26 39 26 C 34 26 31.5 22.5 31.5 18 C 31.5 13.5 34 10 39 10" />
-          <path class="intro-sig-stroke" d="M 58 10 L 58 26" />
-          <path class="intro-sig-stroke" d="M 70 26 L 70 10 L 78 10 C 82.8 10 82.8 18 78 18 L 70 18" />
-          <path class="intro-sig-stroke" d="M 76.5 18 L 83 26" />
-          <path class="intro-sig-stroke" d="M 95 10 L 95 26" />
-          <path class="intro-sig-stroke" d="M 95 18 L 109 18" />
-          <path class="intro-sig-stroke" d="M 109 10 L 109 26" />
-          <path class="intro-sig-stroke" d="M 128 10 C 133 10 135.5 13.5 135.5 18 C 135.5 22.5 133 26 128 26 C 123 26 120.5 22.5 120.5 18 C 120.5 13.5 123 10 128 10" />
-          <path class="intro-sig-stroke" d="M 147 10 L 147 26 L 159 26" />
-          <path class="intro-sig-stroke" d="M 171 26 L 171 10 L 180.5 21.2 L 190 10 L 190 26" />
+          <!-- Middle calligraphic 'oir' ligature: painted behind 'n' & 'holm' so start/end caps tuck cleanly inside both strokes -->
+          <g id="sig-group-oir" opacity="0">
+            <path
+              id="sig-path-oir"
+              d="M 318 184 C 330 176, 346 150, 372 143 C 390 139, 395 155, 383 172 C 370 188, 350 189, 348 173 C 346 157, 364 143, 386 146 C 403 148, 415 154, 426 140 C 434 131, 438 128, 434 139 C 426 157, 415 178, 421 184 C 427 190, 444 167, 458 146 C 466 136, 474 138, 470 150 C 464 165, 460 179, 468 182 C 477 185, 488 179, 500 170 C 510 162, 518 155, 526 147"
+              stroke="#d2d1d6"
+              stroke-width="8.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+            <ellipse id="sig-oir-idot" cx="444" cy="112" rx="4.4" ry="3.8" transform="rotate(-18 444 112)" fill="#d2d1d6" opacity="0" />
+          </g>
 
-          <!-- Clean unified underline -->
+          <!-- Left piece: swooping 'n' (pure vector, zero raster image) -->
+          <g id="sig-group-n" transform="translate(90, 0)" opacity="0">
+            <g clip-path="url(#clip-sig-n)">
+              <use href="#nholm-sig-shape" mask="url(#nholm-reveal-mask)" />
+            </g>
+          </g>
+
+          <!-- Single unified calligraphic underline spanning the entire expanded noirholm. signature -->
           <path
             id="sig-single-under"
-            d="M 6 34.5 C 62 32.8, 132 32.0, 190 31.6"
+            d="M 196 266 C 368 232, 574 208, 760 198 C 836 194, 892 190, 938 186"
             stroke="#d2d2d7"
-            stroke-width="1.05"
+            stroke-width="6.8"
             stroke-linecap="round"
             fill="none"
             opacity="0"
           />
 
-          <!-- Final crimson period dot -->
-          <circle id="sig-period-dot" cx="200.5" cy="24.5" r="2.75" fill="#c8060a" filter="url(#red-dot-glow)" opacity="0" />
+          <!-- Right piece: 'holm.' + crimson period (pure vector, zero raster image) -->
+          <g id="sig-group-holm" transform="translate(90, 0)" opacity="0">
+            <g clip-path="url(#clip-sig-holm)">
+              <use href="#nholm-sig-shape" mask="url(#nholm-reveal-mask)" />
+            </g>
+            <circle id="sig-period-dot" cx="719" cy="181.5" r="7.4" fill="#c8060a" filter="url(#red-dot-glow)" opacity="0" />
+          </g>
 
-          <!-- Trailing crimson embers + luminous drawing dot -->
-          <circle id="sig-trail-2" cx="6" cy="26" r="1.15" fill="#9a0002" opacity="0" />
-          <circle id="sig-trail-1" cx="6" cy="26" r="1.75" fill="#c8060a" opacity="0" />
-          <circle id="sig-red-dot" cx="6" cy="26" r="2.55" fill="#c8060a" filter="url(#red-dot-glow)" opacity="0" />
-          <circle id="sig-red-core" cx="6" cy="26" r="0.95" fill="#ffb0b2" opacity="0" />
+          <!-- Subtle crimson trailing ember particles behind the drawing dot -->
+          <circle id="sig-trail-2" cx="98" cy="206" r="2.6" fill="#9a0002" opacity="0" />
+          <circle id="sig-trail-1" cx="98" cy="206" r="3.8" fill="#c8060a" opacity="0" />
+
+          <!-- Tiny luminous crimson drawing dot -->
+          <circle id="sig-red-dot" cx="98" cy="206" r="5.8" fill="#c8060a" filter="url(#red-dot-glow)" opacity="0" />
+          <circle id="sig-red-core" cx="98" cy="206" r="2.2" fill="#ffb0b2" opacity="0" />
         </svg>
       </div>
     </div>
@@ -2376,7 +2408,13 @@
       // -------------------------------------------------------
       const preloaderEl = document.getElementById('preloader');
       const introSigWrap = document.getElementById('intro-sig-wrap');
+      const sigGroupN = document.getElementById('sig-group-n');
+      const sigGroupHolm = document.getElementById('sig-group-holm');
+      const sigGroupOir = document.getElementById('sig-group-oir');
+      const sigPathMain = document.getElementById('sig-path-main');
       const sigSingleUnder = document.getElementById('sig-single-under');
+      const sigPathOir = document.getElementById('sig-path-oir');
+      const sigOirIdot = document.getElementById('sig-oir-idot');
       const sigPeriodDot = document.getElementById('sig-period-dot');
       const sigRedDot = document.getElementById('sig-red-dot');
       const sigRedCore = document.getElementById('sig-red-core');
@@ -2611,56 +2649,64 @@
           if (window.__unlockAllAudio) window.__unlockAllAudio();
         });
 
-        const introSigSvgEl = document.getElementById('intro-sig-svg');
-        const introStrokes = introSigSvgEl ? Array.from(introSigSvgEl.querySelectorAll('.intro-sig-stroke')) : [];
-        const strokeLens = introStrokes.map((el) => {
-          const l = el.getTotalLength();
-          el.style.strokeDasharray = `${l}`;
-          el.style.strokeDashoffset = `${l}`;
-          el.style.opacity = '0';
-          return l;
-        });
-        const totalStrokeLen = strokeLens.reduce((acc, v) => acc + v, 0) || 1;
-
+        const lenMain = sigPathMain.getTotalLength();
         const lenUnder = sigSingleUnder.getTotalLength();
+        const lenOir = sigPathOir.getTotalLength();
+
+        sigGroupN.setAttribute('opacity', '0');
+        sigGroupHolm.setAttribute('opacity', '0');
+        sigPathMain.style.strokeDasharray = `${lenMain}`;
+        sigPathMain.style.strokeDashoffset = `${lenMain}`;
+        sigPathMain.setAttribute('opacity', '0');
         sigSingleUnder.style.strokeDasharray = `${lenUnder}`;
         sigSingleUnder.style.strokeDashoffset = `${lenUnder}`;
         sigSingleUnder.setAttribute('opacity', '0');
-        const endUnderPt = sigSingleUnder.getPointAtLength(lenUnder);
+        sigPathOir.style.strokeDasharray = `${lenOir}`;
+        sigPathOir.style.strokeDashoffset = `${lenOir}`;
+        const introSigSvgEl = document.getElementById('intro-sig-svg');
 
-        const T_DRAW = 1650;    // Pure vector NOIRHOLM stroke draw
-        const T_UNDER = 440;    // Crisp unified underline sweep
-        const T_LAND = 260;     // Arc from underline tip onto crimson period
-        const T_HOLD = 620;     // Poised hold before seamless Hero reveal
+        const endUnderPt = sigSingleUnder.getPointAtLength(lenUnder);
+        const BASE_OFFSET_X = 90;
+        const EXPAND_N_X = 14;
+        const EXPAND_HOLM_X = 174;
+
+        const T_MAIN = 1780;    // Slower, unhurried pen draw of nholm
+        const T_HOLD1 = 360;    // Poised beat on nholm
+        const T_EXPAND = 1150;  // Graceful split after 'n' + calligraphic 'oir' draw
+        const T_UNDER = 680;    // Single unified underline drawn AFTER full noirholm reveal
+        const T_LAND = 320;     // Arc from underline tip to crimson period dot
+        const T_HOLD2 = 760;    // Hold completed noirholm. signature cleanly
         let start = 0;
 
-        let trail1 = { x: 6, y: 26 };
-        let trail2 = { x: 6, y: 26 };
-        let prevPen = { x: 6, y: 26 };
+        let trail1 = { x: 98, y: 206 };
+        let trail2 = { x: 98, y: 206 };
+        let prevPen = { x: 98, y: 206 };
+        let splitWhooshPlayed = false;
+        let iDotTapPlayed = false;
         let crimsonImpactPlayed = false;
         let completed = false;
 
         function setPenDot(x, y, rOuter, rCore, op, showTrail) {
-          trail1.x += (x - trail1.x) * 0.36;
-          trail1.y += (y - trail1.y) * 0.36;
-          trail2.x += (trail1.x - trail2.x) * 0.32;
-          trail2.y += (trail1.y - trail2.y) * 0.32;
+          trail1.x += (x - trail1.x) * 0.34;
+          trail1.y += (y - trail1.y) * 0.34;
+          trail2.x += (trail1.x - trail2.x) * 0.3;
+          trail2.y += (trail1.y - trail2.y) * 0.3;
 
-          sigRedDot.setAttribute('cx', x.toFixed(2));
-          sigRedDot.setAttribute('cy', y.toFixed(2));
+          sigRedDot.setAttribute('cx', x.toFixed(1));
+          sigRedDot.setAttribute('cy', y.toFixed(1));
           sigRedDot.setAttribute('r', rOuter.toFixed(2));
           sigRedDot.setAttribute('opacity', op.toFixed(3));
-          sigRedCore.setAttribute('cx', x.toFixed(2));
-          sigRedCore.setAttribute('cy', y.toFixed(2));
+          sigRedCore.setAttribute('cx', x.toFixed(1));
+          sigRedCore.setAttribute('cy', y.toFixed(1));
           sigRedCore.setAttribute('r', rCore.toFixed(2));
           sigRedCore.setAttribute('opacity', op.toFixed(3));
 
           const tOp = showTrail ? op : 0;
-          sigTrail1.setAttribute('cx', trail1.x.toFixed(2));
-          sigTrail1.setAttribute('cy', trail1.y.toFixed(2));
+          sigTrail1.setAttribute('cx', trail1.x.toFixed(1));
+          sigTrail1.setAttribute('cy', trail1.y.toFixed(1));
           sigTrail1.setAttribute('opacity', (tOp * 0.45).toFixed(3));
-          sigTrail2.setAttribute('cx', trail2.x.toFixed(2));
-          sigTrail2.setAttribute('cy', trail2.y.toFixed(2));
+          sigTrail2.setAttribute('cx', trail2.x.toFixed(1));
+          sigTrail2.setAttribute('cy', trail2.y.toFixed(1));
           sigTrail2.setAttribute('opacity', (tOp * 0.22).toFixed(3));
         }
 
@@ -2678,84 +2724,119 @@
           if (skipped) return;
           const e = now - start;
 
-          // 1) Pure vector NOIRHOLM stroke draw
-          if (e <= T_DRAW) {
-            const p = easeInOutSine(clamp(e / T_DRAW, 0, 1));
-            const targetDist = p * totalStrokeLen;
-            let acc = 0;
-            let penX = 6;
-            let penY = 26;
+          // 1) Draw 'nholm' letters at unhurried pace
+          if (e <= T_MAIN) {
+            const p = easeInOutSine(clamp(e / T_MAIN, 0, 1));
+            const revealVis = p > 0.008 ? '1' : '0';
+            sigGroupN.setAttribute('opacity', revealVis);
+            sigGroupHolm.setAttribute('opacity', revealVis);
+            sigPathMain.setAttribute('opacity', revealVis);
+            sigPathMain.style.strokeDashoffset = `${(lenMain * (1 - p)).toFixed(1)}`;
+            const pt = sigPathMain.getPointAtLength(lenMain * p);
+            const px = pt.x + BASE_OFFSET_X;
+            const py = pt.y;
+            const spd = Math.hypot(px - prevPen.x, py - prevPen.y);
+            prevPen.x = px;
+            prevPen.y = py;
+            setPenDot(px, py, 5.6, 2.1, smoothstep(0.0, 0.04, p), p > 0.02);
+            introSfx.updatePen(spd, p > 0.01 && p < 0.99, 1.0);
+            requestAnimationFrame(tick);
+            return;
+          }
+          sigPathMain.setAttribute('opacity', '1');
+          sigPathMain.style.strokeDashoffset = '0';
 
-            for (let i = 0; i < introStrokes.length; i++) {
-              const el = introStrokes[i];
-              const l = strokeLens[i];
-              if (targetDist <= acc) {
-                el.style.strokeDashoffset = `${l}`;
-                el.style.opacity = '0';
-              } else if (targetDist >= acc + l) {
-                el.style.strokeDashoffset = '0';
-                el.style.opacity = '1';
-                const ep = el.getPointAtLength(l);
-                penX = ep.x;
-                penY = ep.y;
-              } else {
-                const local = targetDist - acc;
-                el.style.strokeDashoffset = `${(l - local).toFixed(2)}`;
-                el.style.opacity = '1';
-                const pt = el.getPointAtLength(local);
-                penX = pt.x;
-                penY = pt.y;
-              }
-              acc += l;
-            }
-
-            const spd = Math.hypot(penX - prevPen.x, penY - prevPen.y);
-            prevPen.x = penX;
-            prevPen.y = penY;
-            setPenDot(penX, penY, 2.55, 0.95, smoothstep(0.0, 0.04, p), p > 0.02);
-            introSfx.updatePen(spd * 4.5, p > 0.01 && p < 0.99, 1.0);
+          // 2) Brief poised beat on 'nholm'
+          const tHold1 = T_MAIN + T_HOLD1;
+          if (e <= tHold1) {
+            setPenDot(314, 182, 4.2, 1.5, 0, false);
+            introSfx.updatePen(0, false);
             requestAnimationFrame(tick);
             return;
           }
 
-          for (let i = 0; i < introStrokes.length; i++) {
-            introStrokes[i].style.strokeDashoffset = '0';
-            introStrokes[i].style.opacity = '1';
+          // 3) Smooth split after 'n' & calligraphic 'oir' reveal to complete 'noirholm'
+          const tExp = tHold1 + T_EXPAND;
+          if (e <= tExp) {
+            if (!splitWhooshPlayed) {
+              splitWhooshPlayed = true;
+              introSfx.playSplitWhoosh();
+            }
+            const raw = clamp((e - tHold1) / T_EXPAND, 0, 1);
+            const splitP = easeInOutCubic(clamp(raw / 0.68, 0, 1));
+            const drawP = easeInOutSine(clamp((raw - 0.10) / 0.90, 0, 1));
+
+            const nx = lerp(BASE_OFFSET_X, EXPAND_N_X, splitP);
+            const hx = lerp(BASE_OFFSET_X, EXPAND_HOLM_X, splitP);
+            sigGroupN.setAttribute('transform', `translate(${nx.toFixed(1)}, 0)`);
+            sigGroupHolm.setAttribute('transform', `translate(${hx.toFixed(1)}, 0)`);
+
+            sigGroupOir.setAttribute('opacity', clamp(raw * 4, 0, 1).toFixed(3));
+            sigPathOir.style.strokeDashoffset = `${(lenOir * (1 - drawP)).toFixed(1)}`;
+            sigOirIdot.setAttribute('opacity', smoothstep(0.54, 0.82, drawP).toFixed(3));
+            if (!iDotTapPlayed && drawP >= 0.58) {
+              iDotTapPlayed = true;
+              introSfx.playMicroDotTap();
+            }
+
+            if (drawP > 0.01 && drawP < 0.99) {
+              const pt = sigPathOir.getPointAtLength(lenOir * drawP);
+              const spd = Math.hypot(pt.x - prevPen.x, pt.y - prevPen.y);
+              prevPen.x = pt.x;
+              prevPen.y = pt.y;
+              setPenDot(pt.x, pt.y, 5.0, 2.0, Math.sin(drawP * Math.PI), true);
+              introSfx.updatePen(spd, true, 1.12);
+            } else {
+              setPenDot(196, 266, 0, 0, 0, false);
+              prevPen.x = 196;
+              prevPen.y = 266;
+              introSfx.updatePen(0, false);
+            }
+
+            requestAnimationFrame(tick);
+            return;
           }
 
-          // 2) Crisp unified underline sweep
-          const tUnder = T_DRAW + T_UNDER;
+          sigGroupN.setAttribute('transform', `translate(${EXPAND_N_X}, 0)`);
+          sigGroupHolm.setAttribute('transform', `translate(${EXPAND_HOLM_X}, 0)`);
+          sigGroupOir.setAttribute('opacity', '1');
+          sigPathOir.style.strokeDashoffset = '0';
+          sigOirIdot.setAttribute('opacity', '1');
+
+          // 4) Draw ONE single continuous underline across the full 'noirholm' signature
+          const tUnder = tExp + T_UNDER;
           if (e <= tUnder) {
-            const p = easeInOutCubic(clamp((e - T_DRAW) / T_UNDER, 0, 1));
-            sigSingleUnder.setAttribute('opacity', p > 0.004 ? '0.78' : '0');
-            sigSingleUnder.style.strokeDashoffset = `${(lenUnder * (1 - p)).toFixed(2)}`;
+            const p = easeInOutCubic(clamp((e - tExp) / T_UNDER, 0, 1));
+            sigSingleUnder.setAttribute('opacity', p > 0.004 ? '1' : '0');
+            sigSingleUnder.style.strokeDashoffset = `${(lenUnder * (1 - p)).toFixed(1)}`;
             const pt = sigSingleUnder.getPointAtLength(lenUnder * p);
             const spd = Math.hypot(pt.x - prevPen.x, pt.y - prevPen.y);
             prevPen.x = pt.x;
             prevPen.y = pt.y;
-            setPenDot(pt.x, pt.y, 2.35, 0.9, 1, true);
-            introSfx.updatePen(spd * 4.8, true, 0.88);
+            setPenDot(pt.x, pt.y, 5.2, 2.0, 1, true);
+            introSfx.updatePen(spd * 1.15, true, 0.88);
             requestAnimationFrame(tick);
             return;
           }
-          sigSingleUnder.setAttribute('opacity', '0.78');
+          sigSingleUnder.setAttribute('opacity', '1');
           sigSingleUnder.style.strokeDashoffset = '0';
           introSfx.updatePen(0, false);
 
-          // 3) Arc from underline tip onto the final crimson period '.'
+          // 5) Graceful crimson dot arc from underline tip onto the final period '.'
           const tLand = tUnder + T_LAND;
           if (e <= tLand) {
             const p = easeOutCubic(clamp((e - tUnder) / T_LAND, 0, 1));
-            const arc = Math.sin(p * Math.PI) * 5.2;
-            const x = lerp(endUnderPt.x, 200.5, p);
-            const y = lerp(endUnderPt.y, 24.5, p) - arc;
-            setPenDot(x, y, lerp(2.35, 2.75, p), lerp(0.9, 0.2, p), 1, false);
+            const arc = Math.sin(p * Math.PI) * 18;
+            const targetDotX = 719 + EXPAND_HOLM_X;
+            const x = lerp(endUnderPt.x, targetDotX, p);
+            const y = lerp(endUnderPt.y, 181.5, p) - arc;
+            setPenDot(x, y, lerp(5.2, 7.4, p), lerp(2.0, 0.5, p), 1, false);
             requestAnimationFrame(tick);
             return;
           }
 
           sigPeriodDot.setAttribute('opacity', '1');
-          setPenDot(200.5, 24.5, 2.75, 0, 0, false);
+          setPenDot(719 + EXPAND_HOLM_X, 181.5, 7.4, 0, 0, false);
 
           if (!completed) {
             completed = true;
@@ -2766,10 +2847,11 @@
             introSigWrap.classList.add('is-complete');
             setTimeout(() => {
               finishIntro();
-            }, T_HOLD);
+            }, T_HOLD2);
           }
         }
 
+        // Wait 2 compositor frames so the black SVG mask is guaranteed rasterized before revealing the SVG
         requestAnimationFrame(() => {
           requestAnimationFrame((ts) => {
             if (skipped) return;
